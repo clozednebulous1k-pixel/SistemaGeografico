@@ -1,0 +1,119 @@
+import java.util.Random;
+
+public class Cidade {
+    private int idCidade;
+    private String nomeCidade;
+    private long populacao;
+    private double area;
+    private long quantidadeCarrinho;
+    private long quantidadeBoneca;
+    private long criancasMasculinas;
+    private long criancasFemininas;
+    private long criancasMalcriadas;
+
+    public Cidade() {
+    }
+
+    public Cidade(int idCidade, String nomeCidade, long populacao, double area) {
+        this.idCidade = idCidade;
+        this.nomeCidade = nomeCidade;
+        this.populacao = populacao;
+        this.area = area;
+    }
+
+    public int getIdCidade() {
+        return idCidade;
+    }
+
+    public void setIdCidade(int idCidade) {
+        this.idCidade = idCidade;
+    }
+
+    public String getNomeCidade() {
+        return nomeCidade;
+    }
+
+    public void setNomeCidade(String nomeCidade) {
+        this.nomeCidade = nomeCidade;
+    }
+
+    public long getPopulacao() {
+        return populacao;
+    }
+
+    public void setPopulacao(long populacao) {
+        this.populacao = populacao;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public void setArea(double area) {
+        this.area = area;
+    }
+
+    public long getQuantidadeCarrinho() {
+        return quantidadeCarrinho;
+    }
+
+    public void setQuantidadeCarrinho(long quantidadeCarrinho) {
+        this.quantidadeCarrinho = quantidadeCarrinho;
+    }
+
+    public long getQuantidadeBoneca() {
+        return quantidadeBoneca;
+    }
+
+    public void setQuantidadeBoneca(long quantidadeBoneca) {
+        this.quantidadeBoneca = quantidadeBoneca;
+    }
+
+    public long getCriancasMalcriadas() {
+        return criancasMalcriadas;
+    }
+
+    public void setCriancasMalcriadas(long criancasMalcriadas) {
+        this.criancasMalcriadas = criancasMalcriadas;
+    }
+
+    public long getCriancasMasculinas() {
+        return criancasMasculinas;
+    }
+
+    public void setCriancasMasculinas(long criancasMasculinas) {
+        this.criancasMasculinas = criancasMasculinas;
+    }
+
+    public long getCriancasFemininas() {
+        return criancasFemininas;
+    }
+
+    public void setCriancasFemininas(long criancasFemininas) {
+        this.criancasFemininas = criancasFemininas;
+    }
+
+    public void preencherCarrinhoBonecaMalcriadas() {
+        Random r = new Random();
+        criancasMasculinas = 100_000 + (long) (r.nextDouble() * (2_000_000 - 100_000 + 1));
+        criancasFemininas = 100_000 + (long) (r.nextDouble() * (2_000_000 - 100_000 + 1));
+        quantidadeCarrinho = criancasMasculinas;
+        quantidadeBoneca = criancasFemininas;
+        long totalCriancas = criancasMasculinas + criancasFemininas;
+        long maxMalcriadas = (long) (totalCriancas * 0.05);
+        criancasMalcriadas = (long) (r.nextDouble() * (maxMalcriadas + 1));
+        if (criancasMalcriadas < 0) criancasMalcriadas = 0;
+    }
+
+    public void mostrarDados() {
+        System.out.println(" DADOS DA CIDADE ");
+        System.out.println("ID da Cidade: " + idCidade);
+        System.out.println("Nome: " + nomeCidade);
+        System.out.println("População: " + populacao + " habitantes");
+        System.out.println("Área: " + area + " km²");
+        System.out.println("Carrinho (crianças masculinas): " + quantidadeCarrinho);
+        System.out.println("Boneca (crianças femininas): " + quantidadeBoneca);
+        System.out.println("Crianças malcriadas (até 5% das crianças): " + criancasMalcriadas);
+        System.out.println(" - ");
+    }
+}

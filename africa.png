@@ -1,0 +1,83 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Estado {
+    private int idEstado;
+    private String nomeEstado;
+    private List<Cidade> listaCidades;
+    private Cidade capital;
+
+    public Estado() {
+        this.listaCidades = new ArrayList<>();
+    }
+
+    public Estado(int idEstado, String nomeEstado) {
+        this.idEstado = idEstado;
+        this.nomeEstado = nomeEstado;
+        this.listaCidades = new ArrayList<>();
+    }
+
+    public Estado(int idEstado, String nomeEstado, List<Cidade> listaCidades, Cidade capital) {
+        this.idEstado = idEstado;
+        this.nomeEstado = nomeEstado;
+        this.listaCidades = listaCidades != null ? listaCidades : new ArrayList<>();
+        this.capital = capital;
+    }
+
+    public int getIdEstado() {
+        return idEstado;
+    }
+
+    public void setIdEstado(int idEstado) {
+        this.idEstado = idEstado;
+    }
+
+    public String getNomeEstado() {
+        return nomeEstado;
+    }
+
+    public void setNomeEstado(String nomeEstado) {
+        this.nomeEstado = nomeEstado;
+    }
+
+    public List<Cidade> getListaCidades() {
+        return listaCidades;
+    }
+
+    public void setListaCidades(List<Cidade> listaCidades) {
+        this.listaCidades = listaCidades != null ? listaCidades : new ArrayList<>();
+    }
+
+    public Cidade getCapital() {
+        return capital;
+    }
+
+    public void setCapital(Cidade capital) {
+        this.capital = capital;
+    }
+
+    public void adicionarCidade(Cidade cidade) {
+        if (cidade != null) {
+            this.listaCidades.add(cidade);
+        }
+    }
+
+    public void removerCidade(int idCidade) {
+        listaCidades.removeIf(c -> c.getIdCidade() == idCidade);
+    }
+
+    public void mostrarCapitalECidades() {
+        System.out.println("========== ESTADO: " + nomeEstado + " ==========");
+        if (capital != null) {
+            System.out.println("--- Capital ---");
+            capital.mostrarDados();
+        } else {
+            System.out.println("Capital: não definida");
+        }
+        System.out.println("--- Cidades do estado ---");
+        for (Cidade c : listaCidades) {
+            c.mostrarDados();
+        }
+        System.out.println("==========================================");
+    }
+}

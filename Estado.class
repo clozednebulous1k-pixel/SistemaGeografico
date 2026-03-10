@@ -1,0 +1,119 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class Continente {
+    private int id;
+    private String nome;
+    private List<Pais> listaPaises;
+
+    public Continente() {
+        this.listaPaises = new ArrayList<>();
+    }
+
+    public Continente(int id, String nome) {
+        this.id = id;
+        this.nome = nome;
+        this.listaPaises = new ArrayList<>();
+    }
+
+    public Continente(int id, String nome, List<Pais> listaPaises) {
+        this.id = id;
+        this.nome = nome;
+        this.listaPaises = listaPaises != null ? listaPaises : new ArrayList<>();
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public List<Pais> getListaPaises() {
+        return listaPaises;
+    }
+
+    public void setListaPaises(List<Pais> listaPaises) {
+        this.listaPaises = listaPaises != null ? listaPaises : new ArrayList<>();
+    }
+
+    public void adicionarPais(Pais pais) {
+        if (pais != null) {
+            this.listaPaises.add(pais);
+        }
+    }
+
+    public boolean contemPais(Pais pais) {
+        if (pais == null) {
+            return false;
+        }
+        for (Pais p : listaPaises) {
+            if (p.getId() == pais.getId()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Map<String, Object> verificarPaisNoContinente(Pais pais) {
+        Map<String, Object> resultado = new HashMap<>();
+        resultado.put("nomeContinente", this.nome);
+        resultado.put("id", this.id);
+        List<String> nomesPaises = listaPaises.stream()
+                .map(Pais::getNome)
+                .collect(Collectors.toList());
+        resultado.put("listaPaises", nomesPaises);
+        boolean fazParte = contemPais(pais);
+        resultado.put("fazParte", fazParte);
+        return resultado;
+    }
+
+    public void mostrarPaises() {
+        System.out.println("========== CONTINENTE: " + nome + " - PAÍSES ==========");
+        for (Pais p : listaPaises) {
+            System.out.println("  " + p.getNome() + " (Capital: " + p.getCapital() + ", Área: " + p.getArea() + " km², População: " + p.getPopulacao() + ")");
+        }
+        System.out.println("Total de países: " + listaPaises.size());
+        System.out.println("=====================================================");
+    }
+
+    public double calcularAreaTotal() {
+        double areaTotal = 0;
+        for (Pais p : listaPaises) {
+            areaTotal += p.getArea();
+        }
+        return areaTotal;
+    }
+
+    public double calcularDensidadeDemografica() {
+        double areaTotal = calcularAreaTotal();
+        if (areaTotal == 0) {
+            return 0;
+        }
+        long populacaoTotal = 0;
+        for (Pais p : listaPaises) {
+            populacaoTotal += p.getPopulacao();
+        }
+        return (double) populacaoTotal / areaTotal;
+    }
+
+    public void mostrarResumo() {
+        System.out.println("========== CONTINENTE: " + nome + " - RESUMO ==========");
+        mostrarPaises();
+        System.out.println("Área total: " + calcularAreaTotal() + " km²");
+        System.out.println("Densidade demográfica: " + String.format("%.2f", calcularDensidadeDemografica()) + " hab/km²");
+        System.out.println("=====================================================");
+    }
+}
